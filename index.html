@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Agenda Ramadhan Pink</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom, #ffd6e7, #fff0f5);
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        color: #d81b60;
+    }
+
+    .slide {
+        display: none;
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        text-align: left;
+    }
+
+    .slide.active {
+        display: block;
+    }
+
+    h2 {
+        text-align: center;
+        color: #c2185b;
+    }
+
+    .section {
+        margin: 15px 0;
+        padding: 10px;
+        background: #fff5fa;
+        border-radius: 12px;
+    }
+
+    label {
+        margin-left: 8px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 6px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #f48fb1;
+    }
+
+    .nav {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #ec407a;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+    button:hover {
+        background: #d81b60;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 Agenda Ramadhan 30 Hari 🌙</h1>
+
+    <div id="slides"></div>
+
+    <div class="nav">
+        <button onclick="prevSlide()">⬅ Sebelumnya</button>
+        <button onclick="nextSlide()">Berikutnya ➡</button>
+    </div>
+</div>
+
+<script>
+    const slidesContainer = document.getElementById("slides");
+    let currentSlide = 0;
+
+    for (let i = 1; i <= 30; i++) {
+        slidesContainer.innerHTML += `
+            <div class="slide">
+                <h2>Hari ke-${i}</h2>
+
+                <div class="section">
+                    <strong>🕌 Sholat Wajib</strong><br>
+                    <input type="checkbox"> Subuh<br>
+                    <input type="checkbox"> Dzuhur<br>
+                    <input type="checkbox"> Ashar<br>
+                    <input type="checkbox"> Maghrib<br>
+                    <input type="checkbox"> Isya
+                </div>
+
+                <div class="section">
+                    <strong>✨ Sholat Sunnah</strong><br>
+                    <input type="checkbox"> Dhuha<br>
+                    <input type="checkbox"> Taubat<br>
+                    <input type="checkbox"> Hajat<br>
+                    <input type="checkbox"> Tahajud (Sepertiga Malam)<br>
+                    <input type="checkbox"> Witir
+                </div>
+
+                <div class="section">
+                    <strong>🌙 Tarawih</strong><br>
+                    <input type="checkbox"> Tarawih
+                </div>
+
+                <div class="section">
+                    <strong>📖 Tadarus Al-Qur'an</strong><br>
+                    <input type="text" placeholder="Dari ayat...">
+                    <input type="text" placeholder="Sampai ayat...">
+                </div>
+
+                <div class="section">
+                    <strong>🤲 Amalan Lainnya</strong><br>
+                    <input type="checkbox"> Dzikir Pagi & Petang<br>
+                    <input type="checkbox"> Shodaqoh<br>
+                    <input type="checkbox"> Membantu Orang Tua
+                </div>
+            </div>
+        `;
+    }
+
+    const slides = document.querySelectorAll(".slide");
+    slides[0].classList.add("active");
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+</script>
+
+</body>
+</html>
